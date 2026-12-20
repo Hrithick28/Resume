@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hrithick B — Resume (ML &amp; Embedded Electronics)</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --border: #cbd5e1;
+      --surface: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 10mm 12mm;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      font-size: 9pt;
+      line-height: 1.35;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page-wrap {
+      max-width: 210mm;
+      margin: 18px auto;
+      background: #ffffff;
+      padding: 11mm 12.5mm;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page-wrap {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Top Action Bar (browser only) */
+    .no-print {
+      max-width: 210mm;
+      margin: 12px auto 0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 0 4px;
+    }
+    .btn-print {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Header */
+    .header {
+      border-left: 4.5px solid var(--accent);
+      padding-left: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .header-left h1 {
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .header-left .role-tag {
+      margin-top: 3px;
+      font-size: 9.6pt;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+    .header-left .loc-line {
+      margin-top: 2px;
+      font-size: 8.6pt;
+      color: var(--muted);
+    }
+    .header-right {
+      text-align: right;
+      font-size: 8.5pt;
+      line-height: 1.48;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .header-right a {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .header-right .link-accent {
+      color: var(--accent-dark);
+    }
+
+    /* Section Headings */
+    .section {
+      margin-top: 9px;
+    }
+    .section-title {
+      font-size: 9.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 2px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-title span.sub-note {
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: var(--subtle);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* Summary */
+    .summary {
+      font-size: 8.9pt;
+      color: #1e293b;
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 6px 9px;
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .edu-school {
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: var(--ink);
+    }
+    .edu-dates {
+      font-size: 8.6pt;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .edu-degree {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 8.9pt;
+      color: #1e293b;
+      margin-top: 1px;
+    }
+    .cgpa-pill {
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 8.2pt;
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+    .edu-coursework {
+      margin-top: 2px;
+      font-size: 8.4pt;
+      color: var(--muted);
+    }
+
+    /* Skills Table */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      row-gap: 3.5px;
+      column-gap: 10px;
+      font-size: 8.7pt;
+    }
+    .skill-cat {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .skill-val {
+      color: #1e293b;
+    }
+
+    /* Project Cards */
+    .project {
+      margin-bottom: 7.5px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .project:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .proj-title {
+      font-size: 9.4pt;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    .proj-links {
+      font-size: 8.1pt;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--accent-dark);
+    }
+    .proj-stack {
+      font-size: 8.1pt;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-top: 1px;
+      margin-bottom: 2.5px;
+    }
+    .proj-bullets {
+      padding-left: 14px;
+      color: #1e293b;
+      font-size: 8.65pt;
+    }
+    .proj-bullets li {
+      margin-bottom: 1.8px;
+    }
+    .proj-bullets li strong {
+      color: var(--ink);
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .page2-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 8pt;
+      color: var(--subtle);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print">
+    <a class="btn-print" href="Hrithick_B_Resume.pdf" download>Download PDF</a>
+    <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="page-wrap">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <h1>HRITHICK B</h1>
+        <div class="role-tag">Machine Learning &amp; Embedded Electronics · Medical Engineering</div>
+        <div class="loc-line">Amrita Vishwa Vidyapeetham, Coimbatore &nbsp;|&nbsp; B.Tech AI &amp; DS (Medical Engineering) · Class of 2029</div>
+      </div>
+      <div class="header-right">
+        <div><a href="tel:+917824947071">+91 7824947071</a> &nbsp;|&nbsp; <a href="mailto:hrithick28112007@gmail.com">hrithick28112007@gmail.com</a></div>
+        <div>GitHub: <a class="link-accent" href="https://github.com/Hrithick28">github.com/Hrithick28</a></div>
+        <div>LinkedIn: <a class="link-accent" href="https://www.linkedin.com/in/hrithick-b-b253953ab/">linkedin.com/in/hrithick-b-b253953ab</a></div>
+      </div>
+    </header>
+
+    <!-- SUMMARY -->
+    <section class="section">
+      <div class="summary">
+        Undergraduate engineering student in <strong>Artificial Intelligence &amp; Data Science (Medical Engineering)</strong> (CGPA <strong>8.73</strong>) focusing on <strong>Machine Learning</strong>, <strong>Embedded Electronics</strong>, and <strong>Healthcare Systems</strong>. Proven track record shipping end-to-end prototypes from sensor hardware (ESP32, AD8232, MAX30102) and bare-metal 16-bit CPU ML compilers to quantum-resilient medical authentication and digital-twin modeling.
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <div class="section-title">Education</div>
+      <div class="edu-row">
+        <span class="edu-school">Amrita Vishwa Vidyapeetham, Coimbatore</span>
+        <span class="edu-dates">2025 – 2029 (Expected)</span>
+      </div>
+      <div class="edu-degree">
+        <span>B.Tech in Artificial Intelligence &amp; Data Science (Medical Engineering)</span>
+        <span class="cgpa-pill">CGPA: 8.73 / 10</span>
+      </div>
+      <div class="edu-coursework">
+        <strong>Areas of Interest &amp; Coursework:</strong> Machine Learning, Embedded Electronics &amp; IoMT, Computer Architecture (Nand2Tetris), Data Structures &amp; Algorithms, Computer Networks, Biomedical Signal Acquisition.
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section class="section">
+      <div class="section-title">Technical Skills</div>
+      <div class="skills-grid">
+        <div class="skill-cat">Machine Learning &amp; AI</div>
+        <div class="skill-val">Python, scikit-learn (Random Forest, Isolation Forest, Decision Trees, Logistic Regression), TensorFlow / INT8 TFLite, OpenCV, NumPy, Pandas, Surrogate Modeling, Fixed-Point Quantization</div>
+
+        <div class="skill-cat">Embedded Electronics &amp; IoT</div>
+        <div class="skill-val">ESP32, Arduino Uno, AD8232 (ECG), MAX30102 (SpO₂/HR), Pulse Sensor, IR Sensors, DHT11, OLED (I²C), Embedded C / Arduino IDE, Firebase RTDB</div>
+
+        <div class="skill-cat">Systems, Security &amp; Sim</div>
+        <div class="skill-val">16-bit Hack CPU Toolchain (Stack VM → Assembly → Binary), BB84 QKD, ML-KEM-768 (Kyber PQC), Biometric Fuzzy Extractors, MATLAB, DWSIM, SmartContract Simulation</div>
+
+        <div class="skill-cat">Web, APIs &amp; Tooling</div>
+        <div class="skill-val">FastAPI, Flask, Gradio, Three.js (r128), HTML/CSS/JavaScript, ReportLab, SQLite, Leaflet / Google Maps API, Git &amp; GitHub</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS (PAGE 1) -->
+    <section class="section">
+      <div class="section-title">Engineering &amp; Research Projects <span class="sub-note">All repositories open-source on github.com/Hrithick28</span></div>
+
+      <!-- Project 1 -->
+      <article class="project">
+        <div class="proj-head">
+          <span class="proj-title">1. QSentinel — Quantum-Secure Authentication for Internet of Medical Things</span>
+          <span class="proj-links"><a href="https://github.com/Hrithick28/Q_Sentinel">github.com/Hrithick28/Q_Sentinel ↗</a></span>
+        </div>
+        <div class="proj-stack">Python · BB84 QKD · ML-KEM-768 (Kyber PQC) · Biometric Fuzzy Extractor · SmartContract · Random Forest &amp; Isolation Forest · FastAPI</div>
+        <ul class="proj-bullets">
+          <li>Extended an IEEE IoT Journal (2026) two-factor healthcare authentication protocol (BB84 QKD, simulated <code>SmartContract</code> ledger, 256-bit biometric fuzzy extractor) with automatic <strong>NIST ML-KEM-768 (Kyber)</strong> fallback when quantum links are offline or compromised.</li>
+          <li>Trained an 11-feature Random Forest <strong>AI Spy Detector</strong> across 20,000 simulated BB84 sessions (<strong>89.6% test accuracy</strong>, <strong>84.1% spies caught</strong> at 4.9% false alarms) to catch stealth/fixed-basis eavesdroppers below the rigid 12% QBER rule.</li>
+          <li>Built a 6-feature <strong>AI Attack Blocker</strong> (<strong>99.9% test attack block rate</strong> at 1.0% genuine false alarms across flood, replay, malformed, probing, and unseen stealth mimicry traffic) plus duplicate-hash replay protection, saving <strong>65.7% AES ops</strong> and <strong>24.2% ledger queries</strong> in live storm benchmarks via a FastAPI dashboard.</li>
+        </ul>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project">
+        <div class="proj-head">
+          <span class="proj-title">2. TinyDoc (TinyML Studio) — ML Inference on a Self-Built 16-bit Computer Stack</span>
+          <span class="proj-links"><a href="https://github.com/Hrithick28/Tiny_Doc">github.com/Hrithick28/Tiny_Doc ↗</a></span>
+        </div>
+        <div class="proj-stack">Python · Nand2Tetris 16-bit Hack CPU · Stack VM &amp; Two-Pass Assembler · Fixed-Point ML · Integer C Export · Three.js</div>
+        <ul class="proj-bullets">
+          <li>Trained quantized Decision Tree, Random Forest, and Logistic Regression models on clinical datasets (<strong>90.35% Hack CPU accuracy</strong> on Wisconsin Breast Cancer; <strong>74.68% accuracy</strong> on Pima Indians Diabetes) using shift-and-add integer arithmetic with zero FPU/hardware multiplier.</li>
+          <li>Built the full compilation stack from scratch—Stack VM translator, annotated Hack Assembler, 16-bit Binary ROM, 64K-RAM Hack CPU emulator, and standalone <code>tinyml_model.h</code> C export—achieving <strong>100% bit-for-bit parity</strong> across <code>sklearn</code>, CPU, and compiled C (<strong>11/11 tests passing</strong>).</li>
+          <li>Engineered an offline 6-tab Python HTTP web IDE (no external web frameworks) featuring live <code>RAM[THR]</code> sensitivity tuning, 3–8 bit precision sweeps, CR2032/Arduino footprint metrics, and interactive 2D &amp; Three.js 3D CPU execution traces.</li>
+        </ul>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project">
+        <div class="proj-head">
+          <span class="proj-title">3. FirstWitness — ERSS-112 Compatible Post-Crash Emergency Response Platform</span>
+          <span class="proj-links"><a href="https://github.com/Hrithick28/firstwitness-poc">github.com/Hrithick28/firstwitness-poc ↗</a></span>
+        </div>
+        <div class="proj-stack">IIT Madras Road Safety Hackathon (Submitted; results awaited) · FastAPI · SQLite · OpenCV · Leaflet / Google Maps · ReportLab</div>
+        <ul class="proj-bullets">
+          <li>Architected a software-only, ERSS-112-compatible post-crash intelligence layer featuring auto GPS/pin-drop capture, 10-aspect injury checklist triage, privacy-redacted photos (OpenCV face blur + EXIF stripping), and an offline <code>&lt;=160</code>-char CRC16 SMS fallback.</li>
+          <li>Implemented <code>500 m / 15 min</code> multi-witness duplicate correlation, capability-ranked trauma hospital routing with accept/decline rerouting, EN/TA/HI first-aid protocols, and a Golden-Hour coverage optimizer (improving <code>&lt;=60 min</code> corridor coverage from <strong>38.2% to 50.0%</strong>).</li>
+          <li>Validated with <strong>50/50 evaluation scenarios (100%)</strong> and <strong>12/12 integration tests</strong>; deployed live on Render with one-click Landscape A4 Patient Status PDF export.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- PAGE 2 -->
+    <div class="page-break"></div>
+    <div class="page2-header">
+      <span><strong>HRITHICK B</strong> — ML &amp; Embedded Electronics · Medical Engineering</span>
+      <span>hrithick28112007@gmail.com &nbsp;|&nbsp; github.com/Hrithick28</span>
+    </div>
+
+    <section class="section" style="margin-top: 2px;">
+      <div class="section-title">Engineering &amp; Research Projects (Continued)</div>
+
+      <!-- Project 4 -->
+      <article class="project">
+        <div class="proj-head">
+          <span class="proj-title">4. Decentralized Medical Waste Gasification — 1D Modeling, ML Digital Twin &amp; TEA</span>
+          <span class="proj-links"><a href="https://github.com/Hrithick28/Medical_Waste_Gasification">github.com/Hrithick28/Medical_Waste_Gasification ↗</a></span>
+        </div>
+        <div class="proj-stack">DWSIM · MATLAB · Python (scikit-learn, pandas) · Gradio · Techno-Economic Analysis (INR)</div>
+        <ul class="proj-bullets">
+          <li>Compiled 21 waste samples from 5 literature sources and built a 1D fluidized-bed hydrodynamic-kinetic workflow in <strong>MATLAB</strong> (Ergun/Wen–Yu minimum fluidization velocity, axial pressure drop, agglomeration) paired with <strong>DWSIM</strong> Gibbs equilibrium flowsheets (<strong>300/300 cases converged</strong> across a 225-run DOE).</li>
+          <li>Trained a 5-target Random Forest surrogate Digital Twin achieving <strong>R² &gt; 0.982</strong> across all targets (up to <strong>R² = 0.9934</strong> on H₂ vol% and <strong>0.9826</strong> on syngas LHV) with uncertainty bounds and domain checks.</li>
+          <li>Executed an INR-standardized Techno-Economic Analysis (CAPEX, OPEX, tipping-fee savings, payback, hospital scaling) and deployed a 7-tab interactive Gradio dashboard.</li>
+        </ul>
+      </article>
+
+      <!-- Project 5 -->
+      <article class="project">
+        <div class="proj-head">
+          <span class="proj-title">5. Smart Medicine Box — IoT Medication Adherence &amp; CNN Face Authentication</span>
+          <span class="proj-links"><a href="https://github.com/Hrithick28/Smart-Medicine-Box">github.com/Hrithick28/Smart-Medicine-Box ↗</a></span>
+        </div>
+        <div class="proj-stack">ESP32 · Dual Arduino Uno · IR Sensors · OLED · DHT11 · Firebase RTDB · OpenCV &amp; TensorFlow / INT8 TFLite</div>
+        <ul class="proj-bullets">
+          <li>Developed an IoT-enabled three-compartment smart medicine box (morning, afternoon, evening doses) integrating compartment IR sensors, OLED display, status LEDs, buzzer alerts, push-button controls, and DHT11 temperature/humidity tracking.</li>
+          <li>Implemented compartment-level dose detection to flag missed or repeated medication interactions and built an ESP32-to-Firebase RTDB cloud workflow logging timestamped adherence events.</li>
+          <li>Integrated CNN-based facial authentication (OpenCV Haar cascade + TensorFlow via USB Serial) and prepared an INT8 TFLite quantization pipeline for standalone ESP32-CAM edge deployment.</li>
+        </ul>
+      </article>
+
+      <!-- Project 6 -->
+      <article class="project">
+        <div class="proj-head">
+          <span class="proj-title">6. Wireless ECG, SpO₂ and BPM Monitoring System</span>
+          <span class="proj-links">Embedded Biomedical Hardware Prototype</span>
+        </div>
+        <div class="proj-stack">ESP32 · AD8232 (ECG) · MAX30102 (SpO₂ / HR) · Pulse Sensor · OLED Display</div>
+        <ul class="proj-bullets">
+          <li>Developed a wireless patient vital-signs prototype integrating an <strong>ESP32</strong> microcontroller with an <strong>AD8232</strong> single-lead ECG module, <strong>MAX30102</strong> pulse oximetry sensor, and optical <strong>Pulse Sensor</strong> for real-time ECG, SpO₂, and heart-rate (BPM) acquisition.</li>
+          <li>Built local <strong>OLED display</strong> telemetry readouts alongside a wireless communication interface and remote monitoring UI to support continuous patient vital-sign observation.</li>
+        </ul>
+      </article>
+
+      <!-- Project 7 -->
+      <article class="project">
+        <div class="proj-head">
+          <span class="proj-title">7. Sports Event &amp; Student Management System</span>
+          <span class="proj-links"><a href="https://github.com/Hrithick28/Sports-Event-Management-System">github.com/Hrithick28/Sports-Event-Management-System ↗</a></span>
+        </div>
+        <div class="proj-stack">Python · Flask · Custom Data Structures (LinkedList, PriorityQueue) · CSV Persistence · ReportLab</div>
+        <ul class="proj-bullets">
+          <li>Designed and refactored a 4-layer modular web application separating Core DSA (custom <code>LinkedList</code>, max-heap <code>PriorityQueue</code>, linear search), Service logic, Jinja2/HTML UI, and automated unit/route tests.</li>
+          <li>Streamlined sports event scheduling, participant registrations, merit-ranked team rosters, structured CSV record management, and one-click ReportLab PDF exports.</li>
+        </ul>
+      </article>
+
+      <!-- Project 8 -->
+      <article class="project">
+        <div class="proj-head">
+          <span class="proj-title">8. Computer Networks — Biomedical Data Communication Architecture</span>
+          <span class="proj-links">Networks &amp; Telemetry Modeling</span>
+        </div>
+        <div class="proj-stack">Computer Networks · Wireless Biomedical Telemetry · Packet Switching &amp; Delay Analysis</div>
+        <ul class="proj-bullets">
+          <li>Analyzed end-to-end wireless biomedical data communication architectures connecting patient monitoring devices across access networks, routers, and network protocols to hospital-side systems.</li>
+          <li>Evaluated packet switching behavior alongside transmission delay, propagation delay, queuing delay, and network performance trade-offs for time-sensitive healthcare monitoring applications.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- COMPETITIONS & CORE HIGHLIGHTS -->
+    <section class="section">
+      <div class="section-title">Hackathons &amp; Technical Highlights</div>
+      <ul class="proj-bullets">
+        <li><strong>IIT Madras Road Safety Innovation Challenge &amp; Hackathon:</strong> Submitted full-stack ERSS-112 post-crash intelligence platform (<em>FirstWitness</em>) with live deployment, 50/50 automated scenario verification, and Golden-Hour ambulance optimization (results awaited).</li>
+        <li><strong>Cross-Stack Engineering Breadth:</strong> Hands-on integration spanning analog/digital biomedical sensors (<code>AD8232</code>, <code>MAX30102</code>, <code>ESP32</code>), bare-metal 16-bit CPU compilers (<code>TinyDoc</code>), post-quantum security + ML gateways (<code>QSentinel</code>), and chemical process digital twins (<code>DWSIM</code> + <code>MATLAB</code>).</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
